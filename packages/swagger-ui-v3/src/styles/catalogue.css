@@ -219,7 +219,8 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.api-catalogue :is(button, input, a):focus-visible {
+/* text fields show focus with their trident inset-ring; an outside outline gets clipped in the auth popin */
+.api-catalogue :is(button, a, .catalogue-search input):focus-visible {
   outline: 3px solid var(--color-ultramarine);
   outline-offset: 3px;
 }
