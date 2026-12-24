@@ -26,8 +26,8 @@ describe("catalogue filter behavior", () => {
   });
 
   it("resets only category and visibility filters", () => {
-    const filters = Map({ tags: ["products"], admin: true, deprecated: true, otherSetting: true });
-    expect(resetCatalogueFilters(filters).toJS()).toEqual({ tags: [], admin: false, deprecated: false, otherSetting: true });
+    const filters = Map({ tags: ["products"], admin: true, deprecated: true, hidden: true, otherSetting: true });
+    expect(resetCatalogueFilters(filters).toJS()).toEqual({ tags: [], admin: false, deprecated: false, hidden: false, otherSetting: true });
     expect(filters.get("admin")).toBe(true);
   });
 

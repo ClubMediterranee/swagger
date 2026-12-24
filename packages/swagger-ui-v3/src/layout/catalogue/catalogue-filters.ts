@@ -22,7 +22,7 @@ export function normalizeCatalogueFilters(filters: Map<string, any>, choices: Ca
 }
 
 export function resetCatalogueFilters(filters: Map<string, any>) {
-  return filters.set("tags", []).set("admin", false).set("deprecated", false);
+  return filters.set("tags", []).set("admin", false).set("deprecated", false).set("hidden", false);
 }
 
 export function countOperations(groups: any): number {
