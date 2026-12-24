@@ -71,7 +71,12 @@ function filterOperations(operations: List<Map<string, any>>, phrase: string) {
   });
 }
 
-// adminFilter: false (SwaggerUIConfiguration) shows the admin tag like any other, for a document made of internal routes
+// adminFilter: false (SwaggerUIConfiguration) shows the admin tag like any other, for a document made of internal routes.
+// Read from window: swagger-ui-react passes only its own props to the system, so getConfigs() never has it.
+export function isAdminFilterEnabled() {
+  return window.SwaggerUIConfiguration?.adminFilter !== false;
+}
+
 export function opsAdvancedFilter(taggedOps: Iterable<string, Map<string, any>>, advancedFilters: Map<string, any>, adminFilter = true) {
   const tags = advancedFilters.get("tags") as string[] | undefined;
   const admin = advancedFilters.get("admin") as boolean;

@@ -7,6 +7,7 @@ import { Map } from "immutable";
 import React from "react";
 
 import { System } from "../../interfaces/System";
+import { isAdminFilterEnabled } from "./ops-filter";
 
 function useAdvancedFilterPanel(props: System) {
   const { layoutSelectors, layoutActions } = props;
@@ -17,7 +18,7 @@ function useAdvancedFilterPanel(props: System) {
     .operationsWithTags()
     .some((operations) => !!operations?.some((operationPath) => operationPath?.getIn(["operation", "x-hidden"]) === true));
 
-  const adminFilter = props.getConfigs().adminFilter !== false;
+  const adminFilter = isAdminFilterEnabled();
 
   const { tags, hasAdmin, defaultChoices } = (() => {
     const tags = props.layoutSelectors.tagsChoices().toArray();
