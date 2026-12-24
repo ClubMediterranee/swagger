@@ -3052,6 +3052,7 @@ __metadata:
     lint-staged: "npm:^13.3.0"
     lodash: "npm:^4.17.21"
     nx: "npm:18.3.5"
+    playwright: "npm:1.42.1"
     prettier: "npm:^3.3.2"
     react: "npm:18.2.0"
     react-dom: "npm:18.2.0"
@@ -20917,7 +20918,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright@npm:^1.14.0":
+"playwright@npm:1.42.1, playwright@npm:^1.14.0":
   version: 1.42.1
   resolution: "playwright@npm:1.42.1"
   dependencies:
