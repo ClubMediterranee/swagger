@@ -10,7 +10,8 @@ export const currentAdvancedFilters = (state: Map<string, any>) => {
     Map<string, any>(
       getStorageValue("swagger_advancedFilters") || {
         deprecated: false,
-        admin: false
+        admin: false,
+        hidden: false
       }
     )
   );

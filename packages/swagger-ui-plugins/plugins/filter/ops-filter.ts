@@ -74,6 +74,7 @@ function filterOperations(operations: List<Map<string, any>>, phrase: string) {
 export function opsAdvancedFilter(taggedOps: Iterable<string, Map<string, any>>, advancedFilters: Map<string, any>) {
   const tags = advancedFilters.get("tags") as string[] | undefined;
   const admin = advancedFilters.get("admin") as boolean;
+  const hidden = advancedFilters.get("hidden") as boolean;
   const deprecated = advancedFilters.get("deprecated") as boolean;
 
   return taggedOps
@@ -91,9 +92,16 @@ export function opsAdvancedFilter(taggedOps: Iterable<string, Map<string, any>>,
       return true;
     })
     .map((tagObj) => {
-      if (!deprecated && tagObj?.get("operations")) {
+      if ((!deprecated || !hidden) && tagObj?.get("operations")) {
         const operations = tagObj.get("operations").filter((operationPath: Map<string, any>) => {
-          return operationPath.get("operation")?.get("deprecated") !== true;
+          const operation = operationPath.get("operation");
+
+          if (!deprecated && operation?.get("deprecated") === true) {
+            return false;
+          }
+
+          // x-hidden routes keep their category tag but are shown only with the Hidden switch
+          return hidden || operation?.get("x-hidden") !== true;
         });
 
         return tagObj.set("operations", operations);
