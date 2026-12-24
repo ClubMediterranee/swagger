@@ -22,9 +22,10 @@
   line-height: 1.5;
 }
 .api-catalogue .catalogue-search {
-  /* Sticky while scrolling the results; the negative top cancels the 24px padding of main, so it sticks flush to its top. */
+  /* Sticky while scrolling the results. Once stuck, its top 36px go above main, so the search pill keeps the
+     place it had in the full block (32px padding + 16px of the white frame) and lands 12px from the top. */
   position: sticky;
-  top: -24px;
+  top: -60px;
   z-index: 2;
   isolation: isolate;
   background: var(--color-ultramarine);
@@ -34,15 +35,11 @@
   /* no padding transition: an animated height would move the results while scrolling */
   transition: background-color 0.2s ease-out;
 }
-.api-catalogue .catalogue-search-sentinel {
-  height: 1px;
-  margin-bottom: -1px;
-}
 /* Condensed once stuck, as the dataviz sticky sub-navbar: only the search pill, on a translucent blurred band. */
 .api-catalogue .catalogue-search[data-stuck="true"] {
   background: transparent;
   border-radius: 0;
-  padding: 12px 0;
+  padding: 32px 0 12px;
 }
 .api-catalogue .catalogue-search::before {
   content: "";
@@ -62,7 +59,7 @@
   box-shadow: 0 1px 0 #11184012;
 }
 .api-catalogue .catalogue-search[data-stuck="true"] .catalogue-search-controls {
-  padding: 0;
+  padding: 16px 0 0;
   background: transparent;
   box-shadow: none;
 }
