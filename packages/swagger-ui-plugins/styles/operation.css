@@ -121,7 +121,7 @@ body {
   }
 
   .swagger-ui .opblock .opblock-summary .view-line-link.copy-to-clipboard {
-    @apply rounded-pill h-32 w-32 opacity-0 transition-opacity duration-200 mx-2;
+    @apply rounded-pill h-32 w-32 opacity-0 transition-opacity duration-200 mx-2 bg-black hover:bg-black-active;
   }
 
   .swagger-ui .opblock .opblock-summary:hover .view-line-link.copy-to-clipboard {
