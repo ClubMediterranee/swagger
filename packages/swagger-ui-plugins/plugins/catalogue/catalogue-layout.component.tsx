@@ -71,7 +71,8 @@ export default function CatalogueLayout(props: System) {
   const VersionPragmaFilter = getComponent("VersionPragmaFilter");
   const Errors = getComponent("errors", true);
   const ServersContainer = getComponent("ServersContainer", true);
-  const hasServers = !!specSelectors.servers()?.size;
+  // the standalone has no other place for the servers select; the portal (v3) hides it
+  const hasServers = !!config.showServers && !!specSelectors.servers()?.size;
   const status = specSelectors.loadingStatus();
   const failed = status === "failed" || status === "failedConfig";
   const loading = !failed && (status === "loading" || !specSelectors.specStr());

@@ -17,7 +17,8 @@ function App() {
 
   const [config, setConfig] = useState<SwaggerUIProps & Record<string, any>>(() => ({
     ...initial,
-    search: new URLSearchParams(window.location.search).get("search") || ""
+    search: new URLSearchParams(window.location.search).get("search") || "",
+    showServers: true
   }));
 
   return (
