@@ -80,7 +80,8 @@ export function AdvancedFilterPanel(props: System & { isVisible: boolean; onClos
             {hasHidden && (
               // eslint-disable-next-line jsx-a11y/label-has-associated-control
               <label className="flex items-center">
-                <Switch name="hidden" onChange={onChangeSelection} checked={!!filters.get("hidden")} /> Hidden
+                <Switch name="hidden" onChange={(_, value) => onChangeSelection("hidden", value)} checked={!!filters.get("hidden")} />{" "}
+                Hidden
               </label>
             )}
           </div>
