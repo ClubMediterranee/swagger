@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@clubmed/trident-icons": "1.24.1",
-    "@clubmed/trident-ui": "2.0.0",
+    "@clubmed/trident-ui": "2.2.0-beta.19",
     "@clubmed/ui": "workspace:*",
     "@stefanprobst/rehype-extract-toc": "2.2.0",
     "@tailwindcss/container-queries": "0.1.1",
