@@ -1,14 +1,13 @@
-import CatalogueLayout from "./catalogue/catalogue-layout.component";
+import { CataloguePlugin } from "@clubmed/swagger-ui-plugins/plugins/catalogue/catalogue.plugin";
+
 import { DocHeroBanner } from "./doc-hero-banner.component";
 import { RouterLink } from "./router-link.component";
-import StandaloneLayout from "./standalone-layout.component";
 
 export const StandaloneLayoutPlugin = () => {
   return {
     components: {
-      BaseLayout: CatalogueLayout,
+      ...CataloguePlugin().components,
       HeroBanner: DocHeroBanner,
-      StandaloneLayout,
       RouterLink
     }
   };

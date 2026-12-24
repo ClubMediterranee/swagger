@@ -1,3 +1,4 @@
+import { HeaderLogo } from "@clubmed/swagger-ui-plugins/plugins/catalogue/header-logo.component";
 import { Button } from "@clubmed/trident-ui/ui/buttons/Button";
 import { SidebarLayout } from "@clubmed/trident-ui/ui/SidebarLayout";
 import { useConfig } from "@clubmed/ui/contexts/config.context";
@@ -6,8 +7,6 @@ import { useHref, useLocation } from "react-router-dom";
 
 import { Search } from "../components/search.component";
 import { routes } from "../routes";
-import { HeaderLogo } from "./portal/header-logo.component";
-import { Languages } from "./portal/languages.component";
 import { getPortalNavigation, OPENAPI_ID, PORTAL_URL, portalNavigation } from "./portal/navigation";
 
 const Footer = React.lazy(() => import("@clubmed/ui/organisms/Footer/Footer"));
@@ -49,9 +48,6 @@ export function Layout({ children }: PropsWithChildren<LayoutProps>) {
     <div className="swagger-app">
       <SidebarLayout className="portal-shell" items={navigation} activeIndex={navigation.findIndex(({ id }) => id === OPENAPI_ID)}>
         <HeaderLogo data-slot="header-logo" alt="Club Med API home" href={`${PORTAL_URL}/`} version={config.version} />
-        <div data-slot="header-actions" className="flex justify-center gap-20">
-          <Languages />
-        </div>
         <div className="swagger-ui">
           {location.pathname !== "/" && (
             <div role="toolbar" aria-label="API tools" className="sticky top-0 z-1 flex items-center justify-end gap-12 pb-16 bg-white">

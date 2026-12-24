@@ -1,6 +1,7 @@
-import type { System } from "@clubmed/swagger-ui-plugins/interfaces/System";
 import { useConfig } from "@clubmed/ui/contexts/config.context";
 import React, { useEffect } from "react";
+
+import type { System } from "../../interfaces/System";
 
 function useAuthorize(props: System) {
   const { config, setConfig } = useConfig();

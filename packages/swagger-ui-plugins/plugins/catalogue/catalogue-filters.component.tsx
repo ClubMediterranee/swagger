@@ -1,10 +1,10 @@
-import type { System } from "@clubmed/swagger-ui-plugins/interfaces/System";
 import { Button } from "@clubmed/trident-ui/ui/buttons/Button";
 import { Switch } from "@clubmed/trident-ui/ui/forms/Switch";
 import { useLocalStorage } from "@clubmed/ui/hooks/storage/useLocaleStorage";
 import { Map } from "immutable";
 import { useEffect, useId, useRef } from "react";
 
+import type { System } from "../../interfaces/System";
 import { CategoryChoice, normalizeCatalogueFilters, resetCatalogueFilters, selectedCategories, toggleCategory } from "./catalogue-filters";
 
 export function useCatalogueFilters({ layoutSelectors, layoutActions, specSelectors }: System) {
