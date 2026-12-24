@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@clubmed/trident-icons": "1.24.1",
-    "@clubmed/trident-ui": "2.0.0",
+    "@clubmed/trident-ui": "2.2.0-beta.19",
     "@cmflow/cli": "1.0.12",
     "@commitlint/cli": "19.3.0",
     "@commitlint/config-conventional": "19.2.2",
