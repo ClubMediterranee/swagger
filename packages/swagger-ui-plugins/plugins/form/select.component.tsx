@@ -1,36 +1,35 @@
-import { CheckboxSelect } from "@clubmed/trident-ui/ui/forms/CheckboxSelect";
-import { Select } from "@clubmed/trident-ui/ui/forms/Select";
+import { Select } from "@clubmed/ui/molecules/Forms/Select/Select";
 
-export function SelectComponent({ allowedValues, allowEmptyValue, value, multiple, disabled, onChange }: any) {
-  const values: string[] = (allowedValues?.toArray?.() ?? allowedValues ?? []).map(String);
+export function SelectComponent({ allowedValues, allowEmptyValue, ...props }: any) {
+  const opts = (() => {
+    const opts = allowedValues.map((value: string) => {
+      return {
+        value,
+        label: value
+      };
+    });
 
-  if (multiple) {
-    return (
-      <CheckboxSelect
-        className="max-w-[340px]"
-        disabled={disabled}
-        required={!allowEmptyValue}
-        options={values.map((v) => ({ value: v, label: v }))}
-        value={[].concat(value?.toArray?.() ?? value ?? []).filter(Boolean)}
-        onChange={(_, selected) => onChange?.(selected)}
-      />
-    );
-  }
+    if (allowEmptyValue) {
+      opts.unshift({
+        label: " - ",
+        value: ""
+      });
+    }
+
+    return opts;
+  })();
 
   return (
-    <Select<string>
-      className="max-w-[340px]"
-      disabled={disabled}
+    <Select
+      {...props}
+      value={props.value}
+      options={opts}
+      multiple={props.multiple}
       required={!allowEmptyValue}
-      value={value ?? ""}
-      onChange={(_, selected) => onChange?.(selected)}
-    >
-      {(allowEmptyValue || !value) && <option value="">{allowEmptyValue ? " - " : "Select a value"}</option>}
-      {values.map((v) => (
-        <option key={v} value={v}>
-          {v}
-        </option>
-      ))}
-    </Select>
+      onChange={(_: Event, value: string | string[]) => {
+        let { onChange } = props;
+        onChange && onChange(value);
+      }}
+    />
   );
 }

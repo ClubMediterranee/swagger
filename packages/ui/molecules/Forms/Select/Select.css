@@ -5,12 +5,29 @@
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
 
+  /* trident-ui v2 field: one inset-ring edge, no border (else it doubles) */
   .react-select__control {
-    @apply text-b4 rounded-pill w-full border px-8 py-4 font-normal outline-none border-lightGrey bg-white text-black;
+    @apply text-b3 rounded-pill w-full min-h-50 border-0 inset-ring inset-ring-middleGrey ps-12 pe-8 font-normal outline-none bg-white text-black;
+
+    &:hover {
+      @apply inset-ring-middleGrey;
+    }
 
     &.react-select__control--is-focused {
-      @apply border-black outline-none shadow-none;
+      @apply inset-ring-black outline-none;
     }
+  }
+
+  .react-select__indicator-separator {
+    display: none;
+  }
+
+  .react-select__dropdown-indicator {
+    @apply text-black;
+  }
+
+  .react-select__menu {
+    @apply rounded-16 overflow-hidden inset-ring inset-ring-lightGrey shadow-none;
   }
 
   .react-select__option {
