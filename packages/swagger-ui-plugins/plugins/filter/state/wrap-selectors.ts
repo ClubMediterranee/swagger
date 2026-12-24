@@ -1,6 +1,7 @@
 import { List, Map, OrderedMap } from "immutable";
 
 import { System } from "../../../interfaces/System";
+import { isAdminFilterEnabled } from "../ops-filter";
 
 export const taggedOperations =
   (oriSelector: any, system: System) =>
@@ -9,10 +10,10 @@ export const taggedOperations =
 
     const { fn, layoutSelectors, getConfigs } = system.getSystem();
     const configs = getConfigs();
-    const { maxDisplayedTags, adminFilter } = configs;
+    const { maxDisplayedTags } = configs;
     let advancedFilters = layoutSelectors.currentAdvancedFilters();
 
-    taggedOps = fn.opsAdvancedFilter(taggedOps, advancedFilters, adminFilter !== false);
+    taggedOps = fn.opsAdvancedFilter(taggedOps, advancedFilters, isAdminFilterEnabled());
 
     // Filter, if requested
     let filter = layoutSelectors.currentFilter();

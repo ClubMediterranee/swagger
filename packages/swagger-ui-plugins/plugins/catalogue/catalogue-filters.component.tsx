@@ -5,12 +5,14 @@ import { Map } from "immutable";
 import { useEffect, useId, useRef } from "react";
 
 import type { System } from "../../interfaces/System";
+import { isAdminFilterEnabled } from "../filter/ops-filter";
 import { CategoryChoice, normalizeCatalogueFilters, resetCatalogueFilters, selectedCategories, toggleCategory } from "./catalogue-filters";
 
 export function useCatalogueFilters({ layoutSelectors, layoutActions, specSelectors }: System) {
   const filters: Map<string, any> = layoutSelectors.currentAdvancedFilters();
   const choices: CategoryChoice[] = layoutSelectors.tagsChoices().toArray();
-  const categories = choices.filter(({ value }) => value !== "admin").sort((a, b) => a.label.localeCompare(b.label));
+  const adminFilter = isAdminFilterEnabled();
+  const categories = choices.filter(({ value }) => !adminFilter || value !== "admin").sort((a, b) => a.label.localeCompare(b.label));
   const selected = selectedCategories(filters, categories);
   const { setItem } = useLocalStorage<object>("swagger_advancedFilters", {});
   const update = (next: Map<string, any>) => {
@@ -34,7 +36,7 @@ export function useCatalogueFilters({ layoutSelectors, layoutActions, specSelect
     filters,
     categories,
     selected,
-    hasAdmin: choices.some(({ value }) => value === "admin"),
+    hasAdmin: adminFilter && choices.some(({ value }) => value === "admin"),
     hasHidden,
     activeCount: selected.length + Number(!!filters.get("admin")) + Number(!!filters.get("deprecated")) + Number(!!filters.get("hidden")),
     reset: () => update(resetCatalogueFilters(filters)),

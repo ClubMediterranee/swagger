@@ -1,7 +1,7 @@
 import { fromJS, Map } from "immutable";
 import { describe, expect, it } from "vitest";
 
-import { opsAdvancedFilter } from "./ops-filter";
+import { isAdminFilterEnabled, opsAdvancedFilter } from "./ops-filter";
 
 function taggedOps() {
   return fromJS({
@@ -62,5 +62,17 @@ describe("opsAdvancedFilter", () => {
       customers: ["/v0/gm_feedback"],
       admin: ["/v0/versions"]
     });
+  });
+});
+
+describe("isAdminFilterEnabled", () => {
+  it("is on unless SwaggerUIConfiguration sets adminFilter to false", () => {
+    window.SwaggerUIConfiguration = {};
+    expect(isAdminFilterEnabled()).toBe(true);
+
+    window.SwaggerUIConfiguration = { adminFilter: false };
+    expect(isAdminFilterEnabled()).toBe(false);
+
+    delete window.SwaggerUIConfiguration;
   });
 });
