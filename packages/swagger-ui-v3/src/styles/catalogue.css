@@ -111,10 +111,6 @@
   background: var(--color-saffron);
   border-color: var(--color-saffron);
 }
-.api-catalogue .catalogue-route-options {
-  border-top: 1px solid #ccc;
-  padding-top: 20px;
-}
 .api-catalogue .catalogue-route-options label {
   display: flex;
   align-items: center;
