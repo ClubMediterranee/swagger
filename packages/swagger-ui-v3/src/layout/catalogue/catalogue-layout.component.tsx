@@ -2,7 +2,7 @@ import type { System } from "@clubmed/swagger-ui-plugins/interfaces/System";
 import { OperationsLoading } from "@clubmed/swagger-ui-plugins/plugins/layout/operations-loading.component";
 import { Button } from "@clubmed/trident-ui/ui/buttons/Button";
 import { useConfig } from "@clubmed/ui/contexts/config.context";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { countOperations } from "./catalogue-filters";
 import { CatalogueFilterDrawer, CatalogueFilters, useCatalogueFilters } from "./catalogue-filters.component";
@@ -21,7 +21,22 @@ function useIsStuck() {
     return () => observer.disconnect();
   }, []);
 
-  return { sentinel, isStuck };
+  // The condensed bar is shorter: grow its bottom margin by the difference, so the results do not jump
+  // (a jump would bring the sentinel back into view and flip the state again).
+  const form = useRef<HTMLFormElement>(null);
+  const flowSpace = useRef(0);
+  useLayoutEffect(() => {
+    const el = form.current;
+    if (!el) return;
+    if (!isStuck) {
+      el.style.marginBottom = "";
+      flowSpace.current = el.offsetHeight + parseFloat(getComputedStyle(el).marginBottom);
+    } else {
+      el.style.marginBottom = `${flowSpace.current - el.offsetHeight}px`;
+    }
+  }, [isStuck]);
+
+  return { sentinel, form, isStuck };
 }
 
 export default function CatalogueLayout(props: System) {
@@ -30,7 +45,7 @@ export default function CatalogueLayout(props: System) {
   const [draft, setDraft] = useState(config.search || "");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const filters = useCatalogueFilters(props);
-  const { sentinel, isStuck } = useIsStuck();
+  const { sentinel, form, isStuck } = useIsStuck();
   useEffect(() => {
     setDraft(config.search || "");
   }, [config.search]);
@@ -61,7 +76,7 @@ export default function CatalogueLayout(props: System) {
       <SvgAssets />
       <HeroBanner />
       <div ref={sentinel} aria-hidden="true" className="catalogue-search-sentinel" />
-      <form role="search" className="catalogue-search" data-stuck={isStuck} onSubmit={submit}>
+      <form ref={form} role="search" className="catalogue-search" data-stuck={isStuck} onSubmit={submit}>
         <label className="catalogue-sr-only" htmlFor="catalogue-query">
           Search endpoints
         </label>

@@ -31,10 +31,8 @@
   border-radius: 32px;
   padding: 32px 40px 20px;
   margin: 0 0 48px;
-  transition:
-    padding 0.2s ease-out,
-    border-radius 0.2s ease-out,
-    background-color 0.2s ease-out;
+  /* no padding transition: an animated height would move the results while scrolling */
+  transition: background-color 0.2s ease-out;
 }
 .api-catalogue .catalogue-search-sentinel {
   height: 1px;
