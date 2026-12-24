@@ -315,6 +315,13 @@
 }
 .api-catalogue .opblock .opblock-summary > button:not(.opblock-summary-control) {
   background: transparent;
+  /* no edge, as in the mockup (keeps the focus-visible ring) */
+  --button-border-color: transparent;
+}
+/* trident solid white circle: white with dark icon on hover and keyboard focus */
+.api-catalogue .opblock .opblock-summary > button:not(.opblock-summary-control):is(:hover, :focus-visible):not(:disabled) {
+  background: var(--color-white);
+  color: var(--color-black);
 }
 .api-catalogue .opblock .opblock-body {
   background: white;
