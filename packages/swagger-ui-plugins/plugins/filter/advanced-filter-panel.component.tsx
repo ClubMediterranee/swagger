@@ -13,6 +13,10 @@ function useAdvancedFilterPanel(props: System) {
   const { setItem } = useLocalStorage<Object>("swagger_advancedFilters", {});
   const filters: Map<string, any> = layoutSelectors.currentAdvancedFilters();
 
+  const hasHidden = props.specSelectors
+    .operationsWithTags()
+    .some((operations) => !!operations?.some((operationPath) => operationPath?.getIn(["operation", "x-hidden"]) === true));
+
   const { tags, hasAdmin, defaultChoices } = (() => {
     const tags = props.layoutSelectors.tagsChoices().toArray();
 
@@ -25,7 +29,7 @@ function useAdvancedFilterPanel(props: System) {
 
   const tagsValue = filters.has("tags") ? filters.get("tags") : defaultChoices;
   const onReset = () => {
-    const newFilter = filters.set("deprecated", false).set("admin", false).set("tags", defaultChoices);
+    const newFilter = filters.set("deprecated", false).set("admin", false).set("hidden", false).set("tags", defaultChoices);
 
     layoutActions.updateAdvancedFilters(newFilter);
     setItem(newFilter.toJS());
@@ -38,11 +42,11 @@ function useAdvancedFilterPanel(props: System) {
     setItem(newFilter.toJS());
   };
 
-  return { layoutActions, filters, tags, hasAdmin, tagsValue, onReset, onChangeSelection };
+  return { layoutActions, filters, tags, hasAdmin, hasHidden, tagsValue, onReset, onChangeSelection };
 }
 
 export function AdvancedFilterPanel(props: System & { isVisible: boolean; onClose: () => void }) {
-  const { filters, tags, hasAdmin, tagsValue, onChangeSelection, onReset } = useAdvancedFilterPanel(props);
+  const { filters, tags, hasAdmin, hasHidden, tagsValue, onChangeSelection, onReset } = useAdvancedFilterPanel(props);
 
   return (
     <Popin
@@ -65,6 +69,13 @@ export function AdvancedFilterPanel(props: System & { isVisible: boolean; onClos
               // eslint-disable-next-line jsx-a11y/label-has-associated-control
               <label className="flex items-center">
                 <Switch name="admin" onChange={onChangeSelection} checked={!!filters.get("admin")} /> Admin
+              </label>
+            )}
+
+            {hasHidden && (
+              // eslint-disable-next-line jsx-a11y/label-has-associated-control
+              <label className="flex items-center">
+                <Switch name="hidden" onChange={onChangeSelection} checked={!!filters.get("hidden")} /> Hidden
               </label>
             )}
           </div>
