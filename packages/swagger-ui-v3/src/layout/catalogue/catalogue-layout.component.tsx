@@ -77,6 +77,17 @@ export default function CatalogueLayout(props: System) {
           <Button type="submit" disabled={shortQuery}>
             Search
           </Button>
+          {isStuck && (
+            <Button
+              type="button"
+              theme="outline"
+              color="black"
+              icon="PeopleSingle"
+              onClick={() => setConfig({ ...config, showAuthorize: true })}
+            >
+              Authorize
+            </Button>
+          )}
           {(draft || config.search) && (
             <button type="button" className="catalogue-clear" onClick={clearSearch}>
               Clear search
