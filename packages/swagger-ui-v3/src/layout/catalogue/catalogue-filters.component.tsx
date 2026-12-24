@@ -7,7 +7,7 @@ import { useEffect, useId, useRef } from "react";
 
 import { CategoryChoice, normalizeCatalogueFilters, resetCatalogueFilters, selectedCategories, toggleCategory } from "./catalogue-filters";
 
-export function useCatalogueFilters({ layoutSelectors, layoutActions }: System) {
+export function useCatalogueFilters({ layoutSelectors, layoutActions, specSelectors }: System) {
   const filters: Map<string, any> = layoutSelectors.currentAdvancedFilters();
   const choices: CategoryChoice[] = layoutSelectors.tagsChoices().toArray();
   const categories = choices.filter(({ value }) => value !== "admin").sort((a, b) => a.label.localeCompare(b.label));
@@ -27,12 +27,16 @@ export function useCatalogueFilters({ layoutSelectors, layoutActions }: System) 
       update(filters);
     }
   });
+  const hasHidden = specSelectors
+    .operationsWithTags()
+    .some((operations) => !!operations?.some((operationPath) => operationPath?.getIn(["operation", "x-hidden"]) === true));
   return {
     filters,
     categories,
     selected,
     hasAdmin: choices.some(({ value }) => value === "admin"),
-    activeCount: selected.length + Number(!!filters.get("admin")) + Number(!!filters.get("deprecated")),
+    hasHidden,
+    activeCount: selected.length + Number(!!filters.get("admin")) + Number(!!filters.get("deprecated")) + Number(!!filters.get("hidden")),
     reset: () => update(resetCatalogueFilters(filters)),
     change: (name: string, value: unknown) => update(filters.set(name, value))
   };
@@ -40,7 +44,7 @@ export function useCatalogueFilters({ layoutSelectors, layoutActions }: System) 
 
 export function CatalogueFilters({ state }: { state: ReturnType<typeof useCatalogueFilters> }) {
   const id = useId();
-  const { filters, categories, selected, hasAdmin, reset, change } = state;
+  const { filters, categories, selected, hasAdmin, hasHidden, reset, change } = state;
   return (
     <div className="catalogue-filter-content">
       <div className="catalogue-filter-heading">
@@ -84,6 +88,12 @@ export function CatalogueFilters({ state }: { state: ReturnType<typeof useCatalo
           <label htmlFor={`${id}-admin`}>
             <Switch id={`${id}-admin`} name="admin" checked={!!filters.get("admin")} onChange={(_, value) => change("admin", value)} />
             Admin
+          </label>
+        )}
+        {hasHidden && (
+          <label htmlFor={`${id}-hidden`}>
+            <Switch id={`${id}-hidden`} name="hidden" checked={!!filters.get("hidden")} onChange={(_, value) => change("hidden", value)} />
+            Hidden
           </label>
         )}
       </fieldset>
