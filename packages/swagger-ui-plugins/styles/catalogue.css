@@ -67,8 +67,8 @@
   color: inherit;
   font: 600 12px/1.25 var(--font-sans);
 }
-/* servers select at the start of the search bar */
-.api-catalogue .catalogue-search-controls .servers-title {
+/* servers (OAS 3) or schemes (Swagger 2) select at the start of the search bar */
+.api-catalogue .catalogue-search-controls :is(.servers-title, .schemes-title) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -76,10 +76,10 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.api-catalogue .catalogue-search-controls :is(.servers, .servers label) {
+.api-catalogue .catalogue-search-controls :is(.servers, .servers label, label[for="schemes"]) {
   margin: 0;
 }
-.api-catalogue .catalogue-search-controls .servers select {
+.api-catalogue .catalogue-search-controls :is(.servers select, select#schemes) {
   height: 48px;
   margin: 0;
   padding-block: 0;
@@ -93,7 +93,7 @@
   /* Sticky while scrolling the results. Once stuck, its top 36px go above main, so the search pill keeps the
      place it had in the full block (32px padding + 16px of the white frame) and lands 12px from the top. */
   position: sticky;
-  top: -60px;
+  top: var(--catalogue-sticky-top, -60px);
   z-index: 2;
   isolation: isolate;
   background: var(--color-ultramarine);
@@ -319,6 +319,50 @@
 }
 .api-catalogue .opblock-tag > a {
   font-family: var(--font-serif);
+}
+/* Schemas: a card like the route categories (trident v2), not swagger-ui's grey box */
+.api-catalogue .catalogue-results section.models {
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border: 1px solid #ccc;
+  border-radius: 16px;
+}
+.api-catalogue section.models h4 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.api-catalogue section.models .models-control {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--color-black, #000);
+}
+.api-catalogue section.models.is-open h4 {
+  margin-bottom: 16px;
+}
+/* one row per schema: .model-container (OAS 2/3.0), article.json-schema-2020-12 (OAS 3.1) */
+.api-catalogue section.models :is(.model-container, .no-margin > .json-schema-2020-12),
+.api-catalogue section.models :is(.model-container, .no-margin > .json-schema-2020-12):hover {
+  margin: 8px 0;
+  border-radius: 16px;
+  background: var(--color-lightSand, #f4eee7);
+}
+.api-catalogue section.models .models-jump-to-path,
+.api-catalogue section.models .model-box {
+  background: transparent;
+}
+/* Servers whose URL has variables: the select and its variables table sit above the search bar */
+.api-catalogue .catalogue-servers {
+  margin-bottom: 16px;
+}
+.api-catalogue .catalogue-servers .servers-title {
+  font-weight: 600;
 }
 .api-catalogue .opblock {
   border: 0;

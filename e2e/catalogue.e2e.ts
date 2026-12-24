@@ -35,10 +35,10 @@ afterAll(async () => {
   await Promise.all(servers.map((server) => server.close()));
 });
 
-async function open(url: string): Promise<Page> {
+async function open(url: string, json: object = spec): Promise<Page> {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   // serve the fixture in place of the spec the page asks for (no network)
-  await page.route("**/swagger.json", (route) => route.fulfill({ json: spec }));
+  await page.route("**/swagger.json", (route) => route.fulfill({ json }));
   await page.goto(url);
   await page.locator(".catalogue-results-toolbar [role=status]").waitFor({ timeout: 90_000 });
   return page;
@@ -52,8 +52,12 @@ function eventually<T>(read: () => Promise<T>, expected: T) {
 const count = (page: Page) => page.locator(".catalogue-results-toolbar [role=status]");
 const search = (page: Page) => page.locator("form.catalogue-search");
 
+// the portal (v3) scrolls its main, the standalone scrolls the page
 async function scrollMain(page: Page, top: number) {
-  await page.locator("main").evaluate((main, y) => main.scrollTo(0, y), top);
+  await page.locator("main").evaluate((main, y) => {
+    const scroller = getComputedStyle(main).overflowY === "visible" ? window : main;
+    scroller.scrollTo(0, y);
+  }, top);
 }
 
 describe.each([
@@ -135,5 +139,41 @@ describe.each([
 
     await page.getByRole("button", { name: "Close" }).click();
     await eventually(() => page.locator(".auth-btn-wrapper").count(), 0);
+  });
+});
+
+describe("API catalogue (standalone, other specs)", () => {
+  const url = "http://127.0.0.1:5284/";
+
+  it("names the app of the page next to the logo", async () => {
+    const page = await open(url);
+    expect(await page.locator("header a").first().getAttribute("aria-label")).toBe("ClubMed Dataviz");
+    await page.close();
+  });
+
+  it("puts the Swagger 2 schemes select in the search bar", async () => {
+    const { openapi, servers, components, ...rest } = spec;
+    const swagger2 = {
+      ...rest,
+      swagger: "2.0",
+      host: "api.example.test",
+      schemes: ["https", "http"],
+      securityDefinitions: {},
+      security: []
+    };
+    const page = await open(url, swagger2);
+    expect(await search(page).locator("select#schemes").count()).toBe(1);
+    await page.close();
+  });
+
+  it("keeps server variables out of the search bar", async () => {
+    const withVariables = {
+      ...spec,
+      servers: [{ url: "https://{env}.example.test", variables: { env: { default: "api", enum: ["api", "staging"] } } }]
+    };
+    const page = await open(url, withVariables);
+    expect(await page.locator(".catalogue-servers select#servers").count()).toBe(1);
+    expect(await search(page).locator("select#servers").count()).toBe(0);
+    await page.close();
   });
 });
