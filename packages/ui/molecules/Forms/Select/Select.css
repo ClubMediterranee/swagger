@@ -22,8 +22,32 @@
     display: none;
   }
 
-  .react-select__dropdown-indicator {
-    @apply text-black;
+  .react-select__dropdown-indicator,
+  .react-select__clear-indicator {
+    @apply text-grey;
+  }
+
+  /* the search input inherits the generic swagger field style: strip it */
+  .react-select__input-container input.react-select__input {
+    @apply border-0 p-0 rounded-none;
+    box-shadow: none;
+  }
+
+  /* multi values: black pills with a separated remove cross */
+  .react-select__multi-value {
+    @apply rounded-pill bg-black text-white m-4;
+  }
+
+  .react-select__multi-value__label {
+    @apply text-b4 font-semibold text-white ps-16 pe-8 py-8;
+  }
+
+  .react-select__multi-value__remove {
+    @apply rounded-e-pill text-white/70 pe-12 ps-8 my-8 border-s border-white/40 rounded-s-none;
+
+    &:hover {
+      @apply bg-transparent text-white;
+    }
   }
 
   .react-select__menu {
