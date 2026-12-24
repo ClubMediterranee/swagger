@@ -26,7 +26,8 @@ let browser: Browser;
 const servers: ViteDevServer[] = [];
 
 beforeAll(async () => {
-  browser = await chromium.launch({ channel: process.env.E2E_CHROME_CHANNEL || undefined });
+  // CI (the e2e job and the release, which runs test:e2e too) uses the runner's Google Chrome
+  browser = await chromium.launch({ channel: process.env.E2E_CHROME_CHANNEL || (process.env.CI ? "chrome" : undefined) });
   servers.push(await serve("swagger-ui-standalone-v3", 5284), await serve("swagger-ui-v3", 5283));
 });
 
