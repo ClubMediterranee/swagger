@@ -180,6 +180,9 @@
   font-size: 24px;
   background: transparent;
 }
+.api-catalogue .opblock-tag[data-is-open="false"] {
+  padding-bottom: 0;
+}
 .api-catalogue .opblock-tag:hover {
   background: transparent;
 }
