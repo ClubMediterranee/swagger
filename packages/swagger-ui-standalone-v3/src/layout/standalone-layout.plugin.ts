@@ -1,9 +1,12 @@
-import StandaloneLayout from "./standalone-layout.component";
+import { CataloguePlugin } from "@clubmed/swagger-ui-plugins/plugins/catalogue/catalogue.plugin";
+
+import { SpecHeroBanner } from "./spec-hero-banner.component";
 
 export const StandaloneLayoutPlugin = () => {
   return {
     components: {
-      StandaloneLayout
+      ...CataloguePlugin().components,
+      HeroBanner: SpecHeroBanner
     }
   };
 };

@@ -1,9 +1,9 @@
-import type { System } from "@clubmed/swagger-ui-plugins/interfaces/System";
-import { OperationsLoading } from "@clubmed/swagger-ui-plugins/plugins/layout/operations-loading.component";
 import { Button } from "@clubmed/trident-ui/ui/buttons/Button";
 import { useConfig } from "@clubmed/ui/contexts/config.context";
 import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 
+import type { System } from "../../interfaces/System";
+import { OperationsLoading } from "../layout/operations-loading.component";
 import { countOperations } from "./catalogue-filters";
 import { CatalogueFilterDrawer, CatalogueFilters, useCatalogueFilters } from "./catalogue-filters.component";
 
