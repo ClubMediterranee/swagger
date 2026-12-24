@@ -7,23 +7,36 @@ import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { countOperations } from "./catalogue-filters";
 import { CatalogueFilterDrawer, CatalogueFilters, useCatalogueFilters } from "./catalogue-filters.component";
 
-// True once the results scroll under the sentinel placed right before the sticky search (as dataviz PageSubnav).
+// True once the search reaches its sticky position. Measured on scroll rather than with a sentinel: the flip
+// must happen exactly when it sticks, or the condensed layout would move under the pointer.
 function useIsStuck() {
-  const sentinel = useRef<HTMLDivElement>(null);
+  const form = useRef<HTMLFormElement>(null);
   const [isStuck, setIsStuck] = useState(false);
 
   useEffect(() => {
-    if (!sentinel.current || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setIsStuck(!entry.isIntersecting), {
-      root: sentinel.current.closest("main")
-    });
-    observer.observe(sentinel.current);
-    return () => observer.disconnect();
+    const el = form.current;
+    const main = el?.closest("main");
+    if (!el || !main) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      // where the sticky offset puts the form, relative to main (main's top padding included)
+      const stuckTop = parseFloat(getComputedStyle(el).top) + parseFloat(getComputedStyle(main).paddingTop);
+      setIsStuck(el.getBoundingClientRect().top - main.getBoundingClientRect().top <= stuckTop + 0.5);
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    main.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    return () => {
+      main.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   // The condensed bar is shorter: grow its bottom margin by the difference, so the results do not jump
-  // (a jump would bring the sentinel back into view and flip the state again).
-  const form = useRef<HTMLFormElement>(null);
+  // (a jump would flip the state again).
   const flowSpace = useRef(0);
   useLayoutEffect(() => {
     const el = form.current;
@@ -36,7 +49,7 @@ function useIsStuck() {
     }
   }, [isStuck]);
 
-  return { sentinel, form, isStuck };
+  return { form, isStuck };
 }
 
 export default function CatalogueLayout(props: System) {
@@ -45,7 +58,7 @@ export default function CatalogueLayout(props: System) {
   const [draft, setDraft] = useState(config.search || "");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const filters = useCatalogueFilters(props);
-  const { sentinel, form, isStuck } = useIsStuck();
+  const { form, isStuck } = useIsStuck();
   useEffect(() => {
     setDraft(config.search || "");
   }, [config.search]);
@@ -75,7 +88,6 @@ export default function CatalogueLayout(props: System) {
     <div className="api-catalogue">
       <SvgAssets />
       <HeroBanner />
-      <div ref={sentinel} aria-hidden="true" className="catalogue-search-sentinel" />
       <form ref={form} role="search" className="catalogue-search" data-stuck={isStuck} onSubmit={submit}>
         <label className="catalogue-sr-only" htmlFor="catalogue-query">
           Search endpoints
