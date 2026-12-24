@@ -2,10 +2,27 @@ import type { System } from "@clubmed/swagger-ui-plugins/interfaces/System";
 import { OperationsLoading } from "@clubmed/swagger-ui-plugins/plugins/layout/operations-loading.component";
 import { Button } from "@clubmed/trident-ui/ui/buttons/Button";
 import { useConfig } from "@clubmed/ui/contexts/config.context";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
 import { countOperations } from "./catalogue-filters";
 import { CatalogueFilterDrawer, CatalogueFilters, useCatalogueFilters } from "./catalogue-filters.component";
+
+// True once the results scroll under the sentinel placed right before the sticky search (as dataviz PageSubnav).
+function useIsStuck() {
+  const sentinel = useRef<HTMLDivElement>(null);
+  const [isStuck, setIsStuck] = useState(false);
+
+  useEffect(() => {
+    if (!sentinel.current || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setIsStuck(!entry.isIntersecting), {
+      root: sentinel.current.closest("main")
+    });
+    observer.observe(sentinel.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return { sentinel, isStuck };
+}
 
 export default function CatalogueLayout(props: System) {
   const { getComponent, specSelectors, errSelectors } = props;
@@ -13,6 +30,7 @@ export default function CatalogueLayout(props: System) {
   const [draft, setDraft] = useState(config.search || "");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const filters = useCatalogueFilters(props);
+  const { sentinel, isStuck } = useIsStuck();
   useEffect(() => {
     setDraft(config.search || "");
   }, [config.search]);
@@ -42,7 +60,8 @@ export default function CatalogueLayout(props: System) {
     <div className="api-catalogue">
       <SvgAssets />
       <HeroBanner />
-      <form role="search" className="catalogue-search" onSubmit={submit}>
+      <div ref={sentinel} aria-hidden="true" className="catalogue-search-sentinel" />
+      <form role="search" className="catalogue-search" data-stuck={isStuck} onSubmit={submit}>
         <label className="catalogue-sr-only" htmlFor="catalogue-query">
           Search endpoints
         </label>
