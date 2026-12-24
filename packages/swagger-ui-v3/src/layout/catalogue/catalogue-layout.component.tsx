@@ -2,6 +2,10 @@ import type { System } from "@clubmed/swagger-ui-plugins/interfaces/System";
 import { OperationsLoading } from "@clubmed/swagger-ui-plugins/plugins/layout/operations-loading.component";
 import { Button } from "@clubmed/trident-ui/ui/buttons/Button";
 import { useConfig } from "@clubmed/ui/contexts/config.context";
+import { useDebounce } from "@clubmed/ui/hooks/useDebounce";
+import { CriteriaGroup } from "@clubmed/ui/molecules/Search/CriteriaGroup";
+import { CriteriaSearchBar } from "@clubmed/ui/molecules/Search/CriteriaSearchBar";
+import { CriteriaSearchInput } from "@clubmed/ui/molecules/Search/CriteriaSearchInput";
 import { FormEvent, useEffect, useState } from "react";
 
 import { countOperations } from "./catalogue-filters";
@@ -29,13 +33,20 @@ export default function CatalogueLayout(props: System) {
   const loading = !failed && (status === "loading" || !specSelectors.specStr());
   const resultCount = countOperations(specSelectors.taggedOperations());
   const shortQuery = draft.trim().length > 0 && draft.trim().length < 3;
+  const applySearch = (value: string) => {
+    const query = value.trim();
+    if (query.length === 0 || query.length >= 3) setConfig({ ...config, search: query });
+  };
+  // Search as you type, like the portal's Criteria search bar.
+  const debouncedSearch = useDebounce(applySearch, 300);
+  const changeSearch = (value: string) => {
+    setDraft(value);
+    debouncedSearch(value);
+  };
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!shortQuery) setConfig({ ...config, search: draft.trim() });
-  };
-  const clearSearch = () => {
-    setDraft("");
-    setConfig({ ...config, search: "" });
+    debouncedSearch.cancel();
+    applySearch(draft);
   };
 
   return (
@@ -43,28 +54,27 @@ export default function CatalogueLayout(props: System) {
       <SvgAssets />
       <HeroBanner />
       <form role="search" className="catalogue-search" onSubmit={submit}>
-        <label className="catalogue-sr-only" htmlFor="catalogue-query">
-          Search endpoints
-        </label>
-        <div className="catalogue-search-controls">
-          <input
-            id="catalogue-query"
-            type="search"
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            placeholder="Search by endpoint path, method or description"
-            aria-describedby="catalogue-search-help"
-          />
-          <Button type="submit" disabled={shortQuery}>
-            Search
-          </Button>
-          {(draft || config.search) && (
-            <button type="button" className="catalogue-clear" onClick={clearSearch}>
-              Clear search
-            </button>
-          )}
-        </div>
-        <p id="catalogue-search-help">Enter at least 3 characters.</p>
+        <CriteriaSearchBar>
+          <CriteriaGroup className="isolate">
+            <CriteriaSearchInput
+              id="catalogue-query"
+              name="search"
+              autoCapitalize="none"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              className="flex-1"
+              labels={{ search: "Search endpoints", clear: "Clear search" }}
+              placeholder="Search by endpoint path, method or description"
+              aria-describedby="catalogue-search-help"
+              value={draft}
+              onChange={changeSearch}
+            />
+          </CriteriaGroup>
+        </CriteriaSearchBar>
+        <p id="catalogue-search-help" className={shortQuery ? undefined : "catalogue-sr-only"}>
+          Enter at least 3 characters.
+        </p>
       </form>
       {failed ? (
         <div role="alert" className="catalogue-state">
