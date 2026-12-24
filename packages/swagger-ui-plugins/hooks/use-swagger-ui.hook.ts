@@ -15,6 +15,8 @@ export interface SwaggerUIConfiguration extends Omit<Partial<SwaggerUIProps>, "p
   oauth2RedirectUrl?: string;
   fieldsPersistence?: string[];
   enableAdvancedFilter?: boolean;
+  /** Hide the `admin` tag behind the « Admin » switch (default true); false shows it like any other tag */
+  adminFilter?: boolean;
   enableSearch?: boolean;
   enableAuthorize?: boolean;
   tagsSwitches?: { label: string; value: string }[];

@@ -9,10 +9,10 @@ export const taggedOperations =
 
     const { fn, layoutSelectors, getConfigs } = system.getSystem();
     const configs = getConfigs();
-    const { maxDisplayedTags } = configs;
+    const { maxDisplayedTags, adminFilter } = configs;
     let advancedFilters = layoutSelectors.currentAdvancedFilters();
 
-    taggedOps = fn.opsAdvancedFilter(taggedOps, advancedFilters);
+    taggedOps = fn.opsAdvancedFilter(taggedOps, advancedFilters, adminFilter !== false);
 
     // Filter, if requested
     let filter = layoutSelectors.currentFilter();
