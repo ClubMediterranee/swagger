@@ -26,6 +26,30 @@
   min-width: 0;
 }
 
+/* Portal's thin overlay scrollbar (digital-api-website CMAB-4716): shown while the area is hovered or focused. */
+.portal-shell > div > aside > nav,
+.portal-shell > div > main {
+  --scrollbar-thumb: rgb(0 0 0 / 0.35);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.2s ease-in-out;
+}
+
+.portal-shell > div > aside > nav {
+  --scrollbar-thumb: rgb(255 255 255 / 0.35);
+}
+
+/* scrollbar-color is inherited: the scroll areas inside (code blocks, tables) keep their own scrollbar */
+.portal-shell > div > aside > nav > *,
+.portal-shell > div > main > * {
+  scrollbar-color: auto;
+}
+
+.portal-shell > div > aside > nav:is(:hover, :focus-within),
+.portal-shell > div > main:is(:hover, :focus-within) {
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
 /* OpenAPI sits low in the menu: keep its collapse control reachable. */
 .portal-shell > div > aside > button {
   top: clamp(24px, var(--indicatorYPos, 24px), calc(100% - 64px));
