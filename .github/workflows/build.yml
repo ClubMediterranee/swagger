@@ -98,10 +98,11 @@ jobs:
           cache: "yarn"
       - name: Install dependencies 🚀
         run: yarn install --immutable
-      - name: Install Playwright Chromium 🚀
-        run: yarn dlx playwright@1.42.1 install --with-deps chromium
+      # the runner image ships Google Chrome: no Playwright browser download (its --with-deps fails on newer Ubuntu)
       - name: Run e2e tests 🔍
         run: yarn test:e2e
+        env:
+          E2E_CHROME_CHANNEL: chrome
 
   deploy:
     needs: [test, test-storybook, test-e2e, lint]
