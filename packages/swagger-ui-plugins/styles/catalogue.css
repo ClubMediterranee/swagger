@@ -21,6 +21,74 @@
   font-size: 16px;
   line-height: 1.5;
 }
+/* spec info as the intro (standalone): the v3 hero typography, no spec URL */
+.api-catalogue .catalogue-intro .info,
+.api-catalogue .catalogue-intro .info .main {
+  margin: 0;
+}
+.api-catalogue .catalogue-intro .info .title {
+  margin: 0;
+  color: var(--color-black);
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.15;
+}
+.api-catalogue .catalogue-intro .info .main > a {
+  display: none;
+}
+.api-catalogue .catalogue-intro .info :is(.description, .info__description) :is(p, li) {
+  color: var(--color-black);
+  font-size: 16px;
+  line-height: 1.5;
+}
+/* version and OAS badges as trident Tags (pill, semibold b5): sand for the version, verdigris for OAS */
+.api-catalogue .catalogue-intro .info .title small {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 8px;
+  padding: 6px 16px;
+  border: 1px solid var(--color-sand);
+  border-radius: 7.5rem;
+  background: var(--color-sand);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  vertical-align: middle;
+  top: 0;
+}
+.api-catalogue .catalogue-intro .info .title small.version-stamp {
+  border-color: var(--color-verdigris);
+  background: var(--color-verdigris);
+  color: var(--color-black);
+}
+.api-catalogue .catalogue-intro .info .title small :is(pre, pre.version) {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: 600 12px/1.25 var(--font-sans);
+}
+/* servers select at the start of the search bar */
+.api-catalogue .catalogue-search-controls .servers-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.api-catalogue .catalogue-search-controls :is(.servers, .servers label) {
+  margin: 0;
+}
+.api-catalogue .catalogue-search-controls .servers select {
+  height: 48px;
+  margin: 0;
+  padding-block: 0;
+  /* room for the chevron, so a long server name does not run under it */
+  padding-inline-end: 44px;
+  background-position: right 16px center;
+  text-overflow: ellipsis;
+  max-width: 280px;
+}
 .api-catalogue .catalogue-search {
   /* Sticky while scrolling the results. Once stuck, its top 36px go above main, so the search pill keeps the
      place it had in the full block (32px padding + 16px of the white frame) and lands 12px from the top. */
