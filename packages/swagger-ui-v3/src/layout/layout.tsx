@@ -2,14 +2,12 @@ import { HeaderLogo } from "@clubmed/swagger-ui-plugins/plugins/catalogue/header
 import { Button } from "@clubmed/trident-ui/ui/buttons/Button";
 import { SidebarLayout } from "@clubmed/trident-ui/ui/SidebarLayout";
 import { useConfig } from "@clubmed/ui/contexts/config.context";
-import React, { PropsWithChildren } from "react";
+import { PropsWithChildren } from "react";
 import { useHref, useLocation } from "react-router-dom";
 
 import { Search } from "../components/search.component";
 import { routes } from "../routes";
 import { getPortalNavigation, OPENAPI_ID, PORTAL_URL, portalNavigation } from "./portal/navigation";
-
-const Footer = React.lazy(() => import("@clubmed/ui/organisms/Footer/Footer"));
 
 export interface LayoutProps {}
 
@@ -73,7 +71,6 @@ export function Layout({ children }: PropsWithChildren<LayoutProps>) {
             </div>
           )}
           <div>{children}</div>
-          {config.footer ? <Footer {...config.footer} /> : null}
         </div>
       </SidebarLayout>
     </div>
