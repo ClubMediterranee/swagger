@@ -42,3 +42,15 @@ body {
     @apply mt-8;
   }
 }
+
+/* trident Checkbox: its scale-1/2 / peer-checked:scale-auto classes have no Tailwind utility,
+   so the check only faded. Pop it in with transform (already in its transition-[transform,opacity])
+   and trident's boop timing, as the Switch does. */
+[data-name="Checkbox"] > input.peer + span {
+  transform: scale(0.5);
+  --tw-duration: var(--transition-duration-boop);
+  --tw-ease: var(--transition-fn-boop);
+}
+[data-name="Checkbox"] > input.peer:checked + span {
+  transform: scale(1);
+}
