@@ -2,6 +2,7 @@ import { useConfig } from "@clubmed/ui/contexts/config.context";
 import React, { useEffect } from "react";
 
 import type { System } from "../../interfaces/System";
+import { scrollParent } from "./catalogue-layout.component";
 
 function useAuthorize(props: System) {
   const { config, setConfig } = useConfig();
@@ -44,11 +45,11 @@ function useSearch(props: System) {
       const el = document.getElementById("swagger-ui-main-body-layout");
 
       if (el) {
-        const main = el.closest("main");
-        main?.scrollTo({
+        const scroller = scrollParent(el);
+        (scroller ?? window).scrollBy({
           behavior: "smooth",
           // land the results just below the sticky search bar
-          top: main.scrollTop + el.getBoundingClientRect().top - main.getBoundingClientRect().top - 106 // the condensed sticky bar (82px visible) + 24px
+          top: el.getBoundingClientRect().top - (scroller?.getBoundingClientRect().top ?? 0) - 106 // the condensed sticky bar (82px visible) + 24px
         });
       }
     }

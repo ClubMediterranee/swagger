@@ -7,6 +7,13 @@ import { OperationsLoading } from "../layout/operations-loading.component";
 import { countOperations } from "./catalogue-filters";
 import { CatalogueFilterDrawer, CatalogueFilters, useCatalogueFilters } from "./catalogue-filters.component";
 
+// The element that scrolls the catalogue: the portal's main, or the page itself when main grows with it
+// (the standalone embedded in a host page).
+export function scrollParent(el: Element): HTMLElement | null {
+  const main = el.closest("main");
+  return main && /auto|scroll/.test(getComputedStyle(main).overflowY) ? main : null;
+}
+
 // True once the search reaches its sticky position. Measured on scroll rather than with a sentinel: the flip
 // must happen exactly when it sticks, or the condensed layout would move under the pointer.
 function useIsStuck() {
@@ -15,32 +22,35 @@ function useIsStuck() {
 
   useEffect(() => {
     const el = form.current;
-    const main = el?.closest("main");
-    if (!el || !main) return;
+    if (!el) return;
+    const scroller = scrollParent(el);
+    const target: HTMLElement | Window = scroller ?? window;
     let frame = 0;
     const update = () => {
       frame = 0;
-      // where the sticky offset puts the form, relative to main (main's top padding included)
-      const stuckTop = parseFloat(getComputedStyle(el).top) + parseFloat(getComputedStyle(main).paddingTop);
-      setIsStuck(el.getBoundingClientRect().top - main.getBoundingClientRect().top <= stuckTop + 0.5);
+      // top of the scrollport the sticky offset is measured from (main's top padding included)
+      const scrollTop = scroller ? scroller.getBoundingClientRect().top + parseFloat(getComputedStyle(scroller).paddingTop) : 0;
+      setIsStuck(el.getBoundingClientRect().top - scrollTop <= parseFloat(getComputedStyle(el).top) + 0.5);
     };
     const onScroll = () => {
       frame ||= requestAnimationFrame(update);
     };
-    main.addEventListener("scroll", onScroll, { passive: true });
+    target.addEventListener("scroll", onScroll, { passive: true });
     update();
     return () => {
-      main.removeEventListener("scroll", onScroll);
+      target.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
     };
   }, []);
 
-  // The condensed bar is shorter: grow its bottom margin by the difference, so the results do not jump
-  // (a jump would flip the state again).
+  // The condensed bar has another height: set its bottom margin to the difference (negative when the condensed bar
+  // wraps onto more rows, on small screens), so the results do not jump (a jump would flip the state again).
   const flowSpace = useRef(0);
+  const isStuckRef = useRef(isStuck);
   useLayoutEffect(() => {
     const el = form.current;
     if (!el) return;
+    isStuckRef.current = isStuck;
     if (!isStuck) {
       el.style.marginBottom = "";
       flowSpace.current = el.offsetHeight + parseFloat(getComputedStyle(el).marginBottom);
@@ -48,6 +58,17 @@ function useIsStuck() {
       el.style.marginBottom = `${flowSpace.current - el.offsetHeight}px`;
     }
   }, [isStuck]);
+
+  // Re-measure after a resize (window, rotation): the full bar may wrap differently.
+  useEffect(() => {
+    const el = form.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => {
+      if (!isStuckRef.current) flowSpace.current = el.offsetHeight + parseFloat(getComputedStyle(el).marginBottom);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return { form, isStuck };
 }
@@ -71,8 +92,13 @@ export default function CatalogueLayout(props: System) {
   const VersionPragmaFilter = getComponent("VersionPragmaFilter");
   const Errors = getComponent("errors", true);
   const ServersContainer = getComponent("ServersContainer", true);
-  // the standalone has no other place for the servers select; the portal (v3) hides it
-  const hasServers = !!config.showServers && !!specSelectors.servers()?.size;
+  const SchemesContainer = getComponent("SchemesContainer", true);
+  // the standalone has no other place for the servers (OAS 3) or schemes (Swagger 2) select; the portal (v3) hides them
+  const servers = config.showServers ? specSelectors.servers() : undefined;
+  const hasServers = !!servers?.size;
+  // server variables come with a table of inputs: keep them out of the pill bar, above it
+  const serversInBar = hasServers && !servers.some((server: any) => server?.get("variables")?.size);
+  const hasSchemes = !!config.showServers && !!specSelectors.schemes()?.size;
   const status = specSelectors.loadingStatus();
   const failed = status === "failed" || status === "failedConfig";
   const loading = !failed && (status === "loading" || !specSelectors.specStr());
@@ -91,12 +117,18 @@ export default function CatalogueLayout(props: System) {
     <div className="api-catalogue">
       <SvgAssets />
       <HeroBanner />
+      {hasServers && !serversInBar && (
+        <div className="catalogue-servers">
+          <ServersContainer />
+        </div>
+      )}
       <form ref={form} role="search" className="catalogue-search" data-stuck={isStuck} onSubmit={submit}>
         <label className="catalogue-sr-only" htmlFor="catalogue-query">
           Search endpoints
         </label>
         <div className="catalogue-search-controls">
-          {hasServers && <ServersContainer />}
+          {serversInBar && <ServersContainer />}
+          {hasSchemes && <SchemesContainer />}
           <input
             id="catalogue-query"
             type="search"
