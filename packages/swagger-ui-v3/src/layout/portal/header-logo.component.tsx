@@ -4,9 +4,10 @@ import type { ComponentPropsWithoutRef, FunctionComponent } from "react";
 
 interface HeaderLogoProps extends ComponentPropsWithoutRef<"a"> {
   alt: string;
+  version?: string;
 }
 
-export const HeaderLogo: FunctionComponent<HeaderLogoProps> = ({ alt, className, ...attrs }) => {
+export const HeaderLogo: FunctionComponent<HeaderLogoProps> = ({ alt, version, className, ...attrs }) => {
   return (
     <a
       {...attrs}
@@ -26,6 +27,11 @@ export const HeaderLogo: FunctionComponent<HeaderLogoProps> = ({ alt, className,
           fill="currentColor"
         />
       </svg>
+      {version && (
+        <span id="portal-version" className="text-b6 self-end">
+          {version}
+        </span>
+      )}
     </a>
   );
 };

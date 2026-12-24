@@ -48,7 +48,7 @@ export function Layout({ children }: PropsWithChildren<LayoutProps>) {
   return (
     <div className="swagger-app">
       <SidebarLayout className="portal-shell" items={navigation} activeIndex={navigation.findIndex(({ id }) => id === OPENAPI_ID)}>
-        <HeaderLogo data-slot="header-logo" alt="Club Med API home" href={`${PORTAL_URL}/`} />
+        <HeaderLogo data-slot="header-logo" alt="Club Med API home" href={`${PORTAL_URL}/`} version={config.version} />
         <div data-slot="header-actions" className="flex justify-center gap-20">
           <Languages />
         </div>
