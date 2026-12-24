@@ -12,7 +12,7 @@ export const HeaderLogo: FunctionComponent<HeaderLogoProps> = ({ alt, version, c
     <a
       {...attrs}
       className={classnames(
-        "flex items-center gap-6 text-white decoration-none hover:text-white outline-none  group-focus-visible:ring-8 focus-visible:ring-lavender/20 rounded-16 outline-offset-8",
+        "flex flex-col items-start text-white decoration-none hover:text-white outline-none  group-focus-visible:ring-8 focus-visible:ring-lavender/20 rounded-16 outline-offset-8",
         className
       )}
       aria-label={alt}
@@ -27,8 +27,9 @@ export const HeaderLogo: FunctionComponent<HeaderLogoProps> = ({ alt, version, c
           fill="currentColor"
         />
       </svg>
+      {/* 35px: where the "Club Med API" text starts in the logo */}
       {version && (
-        <span id="portal-version" className="text-b6 self-end">
+        <span id="portal-version" className="ms-[35px] -mt-4 text-b6 leading-none">
           {version}
         </span>
       )}
