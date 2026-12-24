@@ -71,7 +71,8 @@ function filterOperations(operations: List<Map<string, any>>, phrase: string) {
   });
 }
 
-export function opsAdvancedFilter(taggedOps: Iterable<string, Map<string, any>>, advancedFilters: Map<string, any>) {
+// adminFilter: false (SwaggerUIConfiguration) shows the admin tag like any other, for a document made of internal routes
+export function opsAdvancedFilter(taggedOps: Iterable<string, Map<string, any>>, advancedFilters: Map<string, any>, adminFilter = true) {
   const tags = advancedFilters.get("tags") as string[] | undefined;
   const admin = advancedFilters.get("admin") as boolean;
   const hidden = advancedFilters.get("hidden") as boolean;
@@ -84,7 +85,7 @@ export function opsAdvancedFilter(taggedOps: Iterable<string, Map<string, any>>,
           return false;
         }
 
-        if (tag === "admin" && !admin) {
+        if (adminFilter && tag === "admin" && !admin) {
           return false;
         }
       }

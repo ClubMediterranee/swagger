@@ -48,6 +48,14 @@ describe("opsAdvancedFilter", () => {
     expect(listed({ admin: true })).toEqual({ bookings: ["/v0/bookings"], admin: ["/v0/versions"] });
   });
 
+  it("shows the admin group like any other tag when adminFilter is off", () => {
+    expect(
+      opsAdvancedFilter(taggedOps(), Map({ admin: false }), false)
+        .keySeq()
+        .toArray()
+    ).toEqual(["bookings", "admin"]);
+  });
+
   it("combines the hidden, admin and deprecated filters independently", () => {
     expect(listed({ hidden: true, admin: true, deprecated: true })).toEqual({
       bookings: ["/v0/bookings", "/v0/easy_arrival", "/v0/old"],

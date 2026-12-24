@@ -17,12 +17,14 @@ function useAdvancedFilterPanel(props: System) {
     .operationsWithTags()
     .some((operations) => !!operations?.some((operationPath) => operationPath?.getIn(["operation", "x-hidden"]) === true));
 
+  const adminFilter = props.getConfigs().adminFilter !== false;
+
   const { tags, hasAdmin, defaultChoices } = (() => {
     const tags = props.layoutSelectors.tagsChoices().toArray();
 
     return {
-      tags: tags.filter(({ value }: any) => value !== "admin").sort((a: any, b: any) => a.label.localeCompare(b.label)),
-      hasAdmin: tags.some(({ value }: any) => value === "admin"),
+      tags: tags.filter(({ value }: any) => !adminFilter || value !== "admin").sort((a: any, b: any) => a.label.localeCompare(b.label)),
+      hasAdmin: adminFilter && tags.some(({ value }: any) => value === "admin"),
       defaultChoices: tags.map(({ value }: any) => value)
     };
   })();
