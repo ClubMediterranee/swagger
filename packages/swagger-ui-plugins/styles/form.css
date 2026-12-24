@@ -5,27 +5,34 @@ body {
   .swagger-ui input[type="search"].invalid,
   .swagger-ui input[type="text"].invalid,
   .swagger-ui textarea.invalid {
-    @apply border-red;
+    @apply border-red inset-ring-red;
   }
+
+  /* Trident v2 fields draw their edge with inset-ring: no border, or it doubles. */
 
   .swagger-ui input[type="email"],
   .swagger-ui input[type="password"],
   .swagger-ui input[type="search"],
   .swagger-ui input[type="file"],
   .swagger-ui input[type="text"] {
-    @apply text-b4 rounded-pill w-full border px-12 py-12 font-normal outline-none border-lightGrey bg-white text-black;
+    @apply text-b3 rounded-pill w-full border-0 inset-ring inset-ring-middleGrey px-20 py-12 font-normal outline-none bg-white text-black;
 
     &:not([disabled]) {
-      @apply focus:border-black active:border-black;
+      @apply focus:inset-ring-black active:inset-ring-black;
     }
 
     &.invalid {
-      @apply border-red;
+      @apply inset-ring-red;
     }
   }
 
-  .swagger-ui select {
-    @apply text-b5 rounded-pill border w-full px-12 py-12 font-normal outline-none border-lightGrey focus:border-black active:border-black bg-white text-black shadow-none;
+  /* trident Select draws its own arrow: drop swagger-ui's chevron background */
+  .swagger-ui select.appearance-none {
+    background-image: none;
+  }
+
+  .swagger-ui select:not(.appearance-none) {
+    @apply text-b3 rounded-pill border-0 inset-ring inset-ring-middleGrey w-full px-20 py-12 font-normal outline-none focus:inset-ring-black active:inset-ring-black bg-white text-black shadow-none;
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
     max-width: 340px;
