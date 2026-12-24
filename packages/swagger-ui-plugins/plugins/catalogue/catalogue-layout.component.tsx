@@ -70,6 +70,8 @@ export default function CatalogueLayout(props: System) {
   const SvgAssets = getComponent("SvgAssets");
   const VersionPragmaFilter = getComponent("VersionPragmaFilter");
   const Errors = getComponent("errors", true);
+  const ServersContainer = getComponent("ServersContainer", true);
+  const hasServers = !!specSelectors.servers()?.size;
   const status = specSelectors.loadingStatus();
   const failed = status === "failed" || status === "failedConfig";
   const loading = !failed && (status === "loading" || !specSelectors.specStr());
@@ -93,6 +95,7 @@ export default function CatalogueLayout(props: System) {
           Search endpoints
         </label>
         <div className="catalogue-search-controls">
+          {hasServers && <ServersContainer />}
           <input
             id="catalogue-query"
             type="search"
