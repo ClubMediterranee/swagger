@@ -55,11 +55,12 @@ function xTags(xTags: string[]) {
   const items = xTags
     .map(
       (tag: string) =>
-        `<div class="text-xxs font-semibold flex items-center py-1 px-2 uppercase rounded-small bg-blue text-white last:mr-0 mr-1">${LABELS[tag]?.label || tag}</div>`
+        // markup of the trident-ui Tag (sand), as on the API portal: the markdown is HTML, not React
+        `<span role="note" data-name="Tag" class="box-border inline-flex items-center justify-center gap-x-4 whitespace-nowrap rounded-pill border align-middle font-sans font-semibold px-16 py-6 border-sand bg-sand text-black text-b5">${LABELS[tag]?.label || tag}</span>`
     )
     .join("");
 
-  return `<div class="doc-tags flex mt-3">${items}</div>`;
+  return `<div class="doc-tags flex flex-wrap gap-8">${items}</div>`;
 }
 
 function externalDocs(externalDocs: { url: string; description: string }): string {

@@ -362,3 +362,14 @@
     padding: 16px 0 40px;
   }
 }
+
+/* Expanded route: no separator border around it, so no side padding and no swagger-ui shadows */
+.api-catalogue
+  .opblock
+  .opblock-body
+  :is(.opblock-description-wrapper, .opblock-section-header, .table-container, .execute-wrapper, .responses-inner) {
+  padding-inline: 0;
+}
+.api-catalogue .opblock .opblock-body :is(.opblock-section-header, .try-out__btn) {
+  box-shadow: none;
+}
