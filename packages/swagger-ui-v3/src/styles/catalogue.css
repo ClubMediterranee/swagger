@@ -22,6 +22,11 @@
   line-height: 1.5;
 }
 .api-catalogue .catalogue-search {
+  /* Keep the search reachable while scrolling the results; the white shadow hides rows passing above its corners. */
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 -24px 0 24px white;
   background: var(--color-ultramarine);
   border-radius: 32px;
   padding: 32px 40px 20px;

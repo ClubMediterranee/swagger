@@ -46,7 +46,13 @@ function useSearch(props: System) {
         const main = el.closest("main");
         main?.scrollTo({
           behavior: "smooth",
-          top: main.scrollTop + el.getBoundingClientRect().top - main.getBoundingClientRect().top - 100
+          // land the results just below the sticky search bar
+          top:
+            main.scrollTop +
+            el.getBoundingClientRect().top -
+            main.getBoundingClientRect().top -
+            ((main.querySelector(".catalogue-search") as HTMLElement | null)?.offsetHeight ?? 76) -
+            24
         });
       }
     }
