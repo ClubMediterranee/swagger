@@ -36,5 +36,5 @@
     "storybook:test": "yarn test-storybook",
     "storybook:test:ci": "yarn test-storybook --maxWorkers=2"
   },
-  "version": "1.35.0"
+  "version": "1.36.0"
 }
